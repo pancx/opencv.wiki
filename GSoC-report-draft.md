@@ -22,7 +22,7 @@ This project aimed to make OpenCV.js project as a new module of official OpenCV.
 OpenCV.js project was hosted in a separated repository from official OpenCV repo. I created [a new folder](https://github.com/pancx/opencv/tree/js/modules/js) named js in opencv/modules. Copy the source files and tests of OpenCV.js here. Ningxin adjusted the CMakeLists.txt to build OpenCV.js using `cmake` and `make` command.
 
 ### Improve and extend binding generator and OpenCV.js APIs
-Ningxin improved the binding generator[embindgen.py](https://github.com/pancx/opencv/blob/js/modules/js/src/embindgen.py) to control which functions will be exposed.
+Ningxin improved the binding generator [embindgen.py](https://github.com/pancx/opencv/blob/js/modules/js/src/embindgen.py) to control which functions will be exposed.
 And the OpenCV.js APIs were improved in some aspects:
 * Implement function overloading by the number of parameters or different functions names. 
 * Implement default parameters for the functions. 
@@ -33,6 +33,7 @@ I found a replacement for HighGUI library, and the details were in the tutorials
 * Use HTML canvas element to transfer cv.Mat to the web or in reverse. 
 * Use WebRTC and HTML canvas and video element to implement video input. 
 * Use HTML Range object to implement the trackbar.
+
 Also, I implemented some helper functions in [helpers.js](https://github.com/pancx/opencv/blob/js/modules/js/src/helpers.js), like imread, imshow, VideoCaptue.
 They make the code of image i/o and video capture more similar to OpenCV, just like below.
 ```
