@@ -9,15 +9,13 @@
 ## Introduction
 [OpenCV.js](https://github.com/ucisysarch/opencvjs) is an open source project initiated in Parallel Architectures and Systems Group at UC Irvine. OpenCV.js extends the OpenCV language binding by providing a JavaScript interface. OpenCV.js leverages Emscripten and compiles OpenCV functions into asm.js. It allows emerging web applications with multimedia processing to benefit from the wide variety of vision functions available in OpenCV.
 
-OpenCV.js is the first step to prove OpenCV can be exposed to web with high performance. However, to make OpenCV an attractive option for web developers, there are several shortcomings that need to be addressed and the code need to be optimized. Also, as we plan to ultimately merge OpenCV.js with official OpenCV repository, some change are needed to the existing code.
+OpenCV.js is the first step to prove OpenCV can be exposed to web with high performance. However, to make OpenCV an attractive option for web developers, there are several shortcomings that need to be addressed and the code need to be optimized. Also, as we plan to ultimately merge OpenCV.js with official OpenCV repository, some change are needed to the existing code. What need to do are listed in [my proposal](https://docs.google.com/document/d/1jO-Rk51AyIYmUAzYfWGDP-Yrr9Rrmx-paQ7OsltDLPU/edit?usp=sharing), and what I have done are listed below.
 
 As a collaborative work, this project has contributors out of GSoC:
 - Ningxin Hu(Intel Corporation),
 - Wenyao Gan(Intel intern, Shanghai Jiao Tong University). 
 
 ## Progress
-This project aimed to make OpenCV.js project as a new module of official OpenCV. To achieve this goal and make OpenCV.js an attractive option for web developers, there are several shortcomings that need to be addressed and the code need to be optimized. What need to do are listed in [my proposal](https://docs.google.com/document/d/1jO-Rk51AyIYmUAzYfWGDP-Yrr9Rrmx-paQ7OsltDLPU/edit?usp=sharing), and what I have done are listed below.
-
 ### Restructure the OpenCV.js
 OpenCV.js project was hosted in a separated repository from official OpenCV repo. I created [a new folder](https://github.com/pancx/opencv/tree/js/modules/js) named js in opencv/modules. Copy the source files and tests of OpenCV.js here. Ningxin adjusted the CMakeLists.txt to build OpenCV.js using `cmake` and `make` command.
 
