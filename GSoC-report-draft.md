@@ -20,7 +20,7 @@ As a collaborative work, this project has contributors out of GSoC:
 OpenCV.js project was hosted in a separated repository from official OpenCV repo. I created [a new folder](https://github.com/pancx/opencv/tree/js/modules/js) named js in opencv/modules. Copy the source files and tests of OpenCV.js here. Ningxin adjusted the CMakeLists.txt to build OpenCV.js using `cmake` and `make` command.
 
 ### Improve and extend binding generator and OpenCV.js APIs
-Ningxin improved the binding generator [embindgen.py](https://github.com/pancx/opencv/blob/js/modules/js/src/embindgen.py) to control which functions will be exposed(Now functions in core, imgproc, objdetect and video are exposed).
+Ningxin improved the binding generator [embindgen.py](https://github.com/pancx/opencv/blob/js/modules/js/src/embindgen.py) to control which functions will be exposed(now functions in core, imgproc, objdetect and video are exposed).
 And we improved the OpenCV.js API in some aspects:
 * Implement function overloading by the number of parameters or different functions names. 
 * Implement default parameters for the functions. 
@@ -60,7 +60,7 @@ if (typeof module !== 'undefined' && module.exports) {
     var cv = require('./opencv.js');
 }
 ```
-And add [package.json](https://github.com/pancx/opencv/blob/js/modules/js/test/package.json) to install dependencies(e.g. qunit) automatically. 
+And I added [package.json](https://github.com/pancx/opencv/blob/js/modules/js/test/package.json) to install dependencies(e.g. qunit) automatically. 
 
 ### The web-based interactive tutorials for OpenCV.js
 OpenCV.js is fresh for web developers, so it need comprehensive tutorials, just like OpenCV-Python. As a cv library for web, if the sample code could run in the tutorial webpages directly, it will be pretty good. I found a method to implement the interactive tutorials: insert a webpage in markdown-tutorial using `htmlonly` and `endhtmlonly` command.
@@ -86,7 +86,7 @@ I created a folder named js_tutorials in opencv/doc to add the tutorials. And cr
 ## OpenCV.js Demos
 [OpenCV.js Demos](https://huningxin.github.io/opencv.js/samples/index.html)<br>
 [OpenCV.js Tutorials Demos](https://huningxin.github.io/opencv_docs/tutorial_js_root.html)<br>
-[Demo Video on Youtube](https://youtu.be/lx5btJJcvek)
+[My report for GSoC on Youtube](https://youtu.be/lx5btJJcvek)
 
 ## Commits List
 [The PR](https://github.com/opencv/opencv/pull/9466)<br>
