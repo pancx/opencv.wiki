@@ -11,17 +11,15 @@
 
 OpenCV.js is the first step to prove OpenCV can be exposed to web with high performance. However, to make OpenCV an attractive option for web developers, there are several shortcomings that need to be addressed and the code need to be optimized. Also, as we plan to ultimately merge OpenCV.js with official OpenCV repository, some change are needed to the existing code.
 
-
-
-As a collaborative work, there are contributors out of GSoC:
-- Ningxin Hu(Intel Corporation), 
+As a collaborative work, this project has contributors out of GSoC:
+- Ningxin Hu(Intel Corporation),
 - Wenyao Gan(Intel intern, Shanghai Jiao Tong University). 
 
 ## Progress
 This project aimed to make OpenCV.js project as a new module of official OpenCV. To achieve this goal and make OpenCV.js an attractive option for web developers, there are several shortcomings that need to be addressed and the code need to be optimized. What need to do are listed in [my proposal](https://docs.google.com/document/d/1jO-Rk51AyIYmUAzYfWGDP-Yrr9Rrmx-paQ7OsltDLPU/edit?usp=sharing), and what I have done are listed below.
 
 ### Restructure the OpenCV.js
-OpenCV.js project currently was hosted in a separated repository from official OpenCV repo. I created [a new folder](https://github.com/pancx/opencv/tree/js/modules/js) named js in opencv/modules. Copy the source files and tests of OpenCV.js here. Ningxin adjusted the CMakeLists.txt to build OpenCV.js using cmake and make command.
+OpenCV.js project was hosted in a separated repository from official OpenCV repo. I created [a new folder](https://github.com/pancx/opencv/tree/js/modules/js) named js in opencv/modules. Copy the source files and tests of OpenCV.js here. Ningxin adjusted the CMakeLists.txt to build OpenCV.js using `cmake` and `make` command.
 
 ### Improve the binding generator
 Add a white list of functions in the binding generator script to limit the number of exposed functions.
@@ -44,15 +42,18 @@ if (typeof module !== 'undefined' && module.exports) {
 And add [package.json](https://github.com/pancx/opencv/blob/js/modules/js/test/package.json) to install dependencies(e.g. qunit) automatically. 
 
 ### The web-based interactive tutorials for OpenCV.js
+OpenCV.js is fresh for web developers, so it need comprehensive tutorials, just like OpenCV-Python. As a cv library for web, if the sample code could run in the tutorial webpages directly, it will be pretty good. I found a method to implement the interactive tutorials: insert a webpage in markdown-tutorial using `htmlonly` and `endhtmlonly`.
+```
+\htmlonly
+<!-- the html elements are embeded here -->
+\endhtmlonly
+```
 
 
-
-I implemented [GUI Features](https://huningxin.github.io/opencv_docs/tutorial_js_table_of_contents_gui.html) and [Video Analysis](https://huningxin.github.io/opencv_docs/tutorial_js_table_of_contents_video.html).
+With this method, I implemented tutorials of [GUI Features](https://huningxin.github.io/opencv_docs/tutorial_js_table_of_contents_gui.html) and [Video Analysis](https://huningxin.github.io/opencv_docs/tutorial_js_table_of_contents_video.html).
 
 Thanks Ningxin implemented [Introduction to OpenCV.js](https://huningxin.github.io/opencv_docs/tutorial_js_table_of_contents_setup.html). 
 Thanks Wenyao implemented [Core Operations](https://huningxin.github.io/opencv_docs/tutorial_js_table_of_contents_core.html), [Image Processing](https://huningxin.github.io/opencv_docs/tutorial_js_table_of_contents_imgproc.html) and [Object Detection](https://huningxin.github.io/opencv_docs/tutorial_js_table_of_contents_objdetect.html). 
-
-
 
 ## Future Work
 * Implement more functions, like functions in modules of features2d, ml.
