@@ -20,11 +20,13 @@ As a collaborative work, this project has contributors out of GSoC:
 OpenCV.js project was hosted in a separated repository from official OpenCV repo. I created [a new folder](https://github.com/pancx/opencv/tree/js/modules/js) named js in opencv/modules. Copy the source files and tests of OpenCV.js here. Ningxin adjusted the CMakeLists.txt to build OpenCV.js using `cmake` and `make` command.
 
 ### Improve and extend binding generator and OpenCV.js APIs
-Ningxin improved the binding generator [embindgen.py](https://github.com/pancx/opencv/blob/js/modules/js/src/embindgen.py) to control which functions will be exposed.
-And the OpenCV.js APIs were improved in some aspects:
+Ningxin improved the binding generator [embindgen.py](https://github.com/pancx/opencv/blob/js/modules/js/src/embindgen.py) to control which functions will be exposed(Now functions in core, imgproc, objdetect and video are exposed).
+And we improved the OpenCV.js API in some aspects:
 * Implement function overloading by the number of parameters or different functions names. 
 * Implement default parameters for the functions. 
 * Implement enums with constants.
+
+Also, we add a [helpers.js](https://github.com/pancx/opencv/blob/js/modules/js/src/helpers.js) in opencv/modules/js/src. We defined the basic data types as js object here, which makes the basic data types more easy-to-use and avoid to be deleted manually.
 
 ### The GUI
 I found a replacement for HighGUI library, and the details were in the tutorials of [GUI Features](https://huningxin.github.io/opencv_docs/tutorial_js_table_of_contents_gui.html).
